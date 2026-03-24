@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Softwarica AI Assistant | Your Smart Campus Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0a1f3e 0%, #0c2b55 100%);
+            color: #f0f4ff;
+            scroll-behavior: smooth;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, rgba(0,180,255,0.08), transparent 60%);
+        }
+
+        .glass-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 48px;
+            background: rgba(10, 25, 47, 0.75);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.55rem;
+            background: linear-gradient(120deg, #ffffff, #a0d2ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: #eef5ff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #3bc9ff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 24px 70px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #94dcff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            animation: fadeSlideUp 0.7s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .btn-ai {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(59,201,255,0.5);
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-ai:hover {
+            transform: translateY(-3px);
+            background: rgba(0,212,255,0.25);
+            border-color: #00d4ff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(105deg, #0077ff, #00c3ff);
+            border: none;
+        }
+
+        .info-panel {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(0,212,255,0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .info-panel.active {
+            display: block;
+            animation: slideDown 0.4s ease;
+        }
+
+        .panel-header {
+            background: linear-gradient(135deg, #0077ff20, #00c3ff20);
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(0,212,255,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-panel {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .close-panel:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        .panel-content {
+            padding: 30px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .info-section {
+            margin-bottom: 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+        }
+
+        .info-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-section h4 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .fee-table th, .fee-table td {
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .fee-table th {
+            background: rgba(0,212,255,0.2);
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        .fee-table td {
+            color: #e0e8ff;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #00d4ff20, #0077ff20);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border-left: 3px solid #00d4ff;
+            margin: 10px 0;
+        }
+
+        .gbp-note {
+            background: rgba(255, 193, 7, 0.15);
+            border-left-color: #ffc107;
+        }
+
+        .chat-prompt {
+            background: linear-gradient(135deg, #00d4ff20, #0077ff20);
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #00d4ff40;
+        }
+
+        .chat-prompt button {
+            background: #00d4ff;
+            color: #1e3c72;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .chat-prompt button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,212,255,0.3);
+        }
+
+        .programs-section {
+            padding: 60px 24px 80px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .prog-card {
+            background: rgba(20, 40, 70, 0.65);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 28px 24px;
+            width: 280px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .prog-card:hover {
+            transform: translateY(-8px);
+            border-color: #3bc9ff;
+        }
+
+        .card-icon {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            color: #6bcbff;
+        }
+
+        .prog-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .prog-card p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            padding: 30px 20px;
+            background: rgba(0,0,0,0.25);
+        }
+
+        .stat-number {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #7fd6ff;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #0f2b44;
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-size: 0.8rem;
+            margin-top: 24px;
+            font-weight: 500;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .glass-header {
+                padding: 12px 24px;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .btn-ai {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            .panel-content {
+                padding: 20px;
+            }
+            .fee-table {
+                font-size: 0.75rem;
+            }
+            .fee-table th, .fee-table td {
+                padding: 6px 8px;
+            }
+            .prog-card {
+                width: 260px;
+            }
+            .logo-img {
+                height: 45px;
+            }
+            .logo-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<div class="glass-header">
+    <div class="logo-area" onclick="scrollToTop()">
+        <!-- Logo Image -->
+        <img src="logo.png.png" alt="Softwarica College Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div style="display: none; align-items: baseline; gap: 8px;">
+            <span class="logo-text">Softwarica</span>
+            <span class="logo-sub">COLLEGE OF IT & E-COMMERCE</span>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+            <span class="logo-text">Softwarica</span>
+            <span class="logo-sub">COLLEGE OF IT & E-COMMERCE</span>
+        </div>
+    </div>
+    <div class="nav-links">
+        <a onclick="scrollToTop()"><i class="fas fa-home"></i> Home</a>
+        <a onclick="scrollToPrograms()"><i class="fas fa-graduation-cap"></i> Courses</a>
+        <a onclick="openChatbot()"><i class="fas fa-comment-dots"></i> Chat</a>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Hi there 👋 <span style="background: none; color: white;">I'm your AI Assistant</span></h1>
+    <p>Your smart companion for admissions, courses, and everything Softwarica.<br> Ask me anything — instantly.</p>
+    <div class="btn-group">
+        <button class="btn-ai" id="admissionsBtn" onclick="showAdmissionDetails()"><i class="fas fa-university"></i> 🎓 Admissions & Fees</button>
+        <button class="btn-ai" id="generalBtn" onclick="showGeneralInfo()"><i class="fas fa-info-circle"></i> ℹ️ About Softwarica</button>
+        <button class="btn-ai btn-primary" id="chatNowBtn" onclick="openChatbot()"><i class="fas fa-comment-dots"></i> 🚀 Chat with AI</button>
+    </div>
+    <div class="status-badge" id="chatStatusBadge">
+        <i class="fas fa-check-circle"></i> AI Assistant Ready
+    </div>
+</div>
+
+<!-- Info Panel -->
+<div id="infoPanel" class="info-panel">
+    <div class="panel-header">
+        <h3><i class="fas fa-info-circle"></i> <span id="panelTitle">Information</span></h3>
+        <button class="close-panel" onclick="closeInfoPanel()">&times;</button>
+    </div>
+    <div class="panel-content" id="panelContent">
+        <!-- Dynamic content -->
+    </div>
+</div>
+
+<div class="programs-section" id="programs">
+    <div class="section-title">
+        <i class="fas fa-laptop-code"></i> Our Flagship Programs (March 2026 Intake)
+    </div>
+    <div class="card-grid">
+        <div class="prog-card" onclick="showProgramDetails('BSc Hons in Computer Science with Artificial Intelligence')">
+            <div class="card-icon"><i class="fas fa-brain"></i></div>
+            <h3>CS with AI</h3>
+            <p>BSc (Hons) Computer Science with Artificial Intelligence<br>Coventry University, UK</p>
+        </div>
+        <div class="prog-card" onclick="showProgramDetails('BSc Hons in Ethical Hacking and Cybersecurity')">
+            <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Ethical Hacking & Cybersecurity</h3>
+            <p>BSc (Hons) Ethical Hacking and Cybersecurity<br>Coventry University, UK</p>
+        </div>
+        <div class="prog-card" onclick="showProgramDetails('BSc Hons in Software Engineering')">
+            <div class="card-icon"><i class="fas fa-code"></i></div>
+            <h3>Software Engineering</h3>
+            <p>BSc (Hons) Software Engineering<br>Coventry University, UK</p>
+        </div>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat-item"><div class="stat-number">UK Degree</div><div>Coventry University</div></div>
+    <div class="stat-item"><div class="stat-number">3 Years</div><div>Program Duration</div></div>
+    <div class="stat-item"><div class="stat-number">Up to 100%</div><div>Scholarships Available</div></div>
+</div>
+
+<div class="footer">
+    <i class="fas fa-map-marker-alt"></i> Softwarica College of IT & E-Commerce • Kathmandu, Nepal <br>
+    © 2025 AI-powered campus experience | Affiliated with Coventry University, UK
+</div>
+
+<script>
+    // Fee structure based on actual screenshot
+    const feeStructureTable = `
+        <table class="fee-table">
+            <thead>
+                <tr><th>Particular</th><th>1st Year (NPR)</th><th>2nd Year (NPR)</th><th>3rd Year (NPR)</th>
+            </thead>
+            <tbody>
+                <tr><td>Admission Fee</td><td>40,000/-</td><td>-</td><td>-</td></tr>
+                <tr><td>Annual Fee</td><td>35,000/-</td><td>35,000/-</td><td>35,000/-</td></tr>
+                <tr><td>CCA Fee</td><td>20,000/-</td><td>20,000/-</td><td>20,000/-</td></tr>
+                <tr><td>Semester 1 Fee</td><td>11,000/-</td><td>11,000/-</td><td>11,000/-</td></tr>
+                <tr><td>Semester 2 Fee</td><td>11,000/-</td><td>11,000/-</td><td>11,000/-</td></tr>
+                <tr style="background: rgba(0,212,255,0.1);"><td><strong>University Registration Fee</strong></td><td><strong>GBP 10,000</strong></td><td><strong>GBP 8,000</strong></td><td><strong>GBP 7,000</strong></td></tr>
+            </tbody>
+        </table>
+        <div class="highlight gbp-note">
+            <strong>💷 Important Note:</strong> University Registration Fee is payable in GBP (British Pounds) directly to Coventry University, UK. Current exchange rate applies.
+        </div>
+        <div class="highlight">
+            <strong>💰 Grand Total (NPR): 4,100,000/-</strong> (Including all fees, subject to exchange rate fluctuations)
+        </div>
+    `;
+
+    const paymentSchedule = `
+        <div class="info-section">
+            <h4><i class="fas fa-calendar-check"></i> Fee Payment Schedule - March 2026 Intake</h4>
+            <ul>
+                <li><strong>1. Admission Fee, Annual Fee, CCA Fee & Security Deposit:</strong> At the time of Admission</li>
+                <li><strong>2. University Registration Fee (GBP):</strong> Within 7 days of class start date</li>
+                <li><strong>3. Semester 1 Fee:</strong> Within 1 month of class start date</li>
+                <li><strong>4. Semester 2 Fee:</strong> Within 14 days of class start date</li>
+            </ul>
+        </div>
+    `;
+
+    const scholarshipInfo = `
+        <div class="info-section">
+            <h4><i class="fas fa-trophy"></i> Scholarships</h4>
+            <p>Various scholarships ranging from <strong>25% to 100%</strong> are offered on semester tuition fees from <strong>second semester onwards</strong> on the basis of previous semester academic performance.</p>
+            <p>Scholarship Policy can be found at: <br><a href="https://software.ac.uk/ps/scholarship/merit-based-scholarship" target="_blank" style="color: #00d4ff;">https://software.ac.uk/ps/scholarship/merit-based-scholarship</a></p>
+            <div class="highlight" style="margin-top: 15px;">
+                <strong>🎓 Merit-Based Scholarships:</strong> Based on GPA from previous semester<br>
+                <strong>🏆 Eligibility:</strong> Minimum 3.2 GPA to qualify for scholarship consideration
+            </div>
+        </div>
+    `;
+
+    // Admission details with correct fee structure
+    const admissionContent = `
+        <div class="info-section">
+            <h4><i class="fas fa-calendar-alt"></i> March 2026 Intake</h4>
+            <div class="highlight">
+                <strong>📅 Application Deadline:</strong> February 28, 2026<br>
+                <strong>🎓 Classes Begin:</strong> March 15, 2026<br>
+                <strong>⏱️ Program Duration:</strong> 3 Years (Full-time)<br>
+                <strong>🏛️ Degree Awarded:</strong> Coventry University, UK
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h4><i class="fas fa-user-check"></i> Admission Requirements</h4>
+            <ul>
+                <li><strong>Academic:</strong> Minimum 45% in +2 or equivalent (NEB/CBSE/ISC) with English and Mathematics</li>
+                <li><strong>English Proficiency:</strong> IELTS 6.0 (minimum 5.5 in each band) or equivalent</li>
+                <li><strong>Entrance Test:</strong> Softwarica Entrance Exam (SEE) - Mathematics & English</li>
+                <li><strong>Documents:</strong> Academic transcripts, Character certificate, Citizenship/Passport copy, 4 passport size photos</li>
+            </ul>
+        </div>
+        
+        <div class="info-section">
+            <h4><i class="fas fa-dollar-sign"></i> Fee Structure (All Programs)</h4>
+            ${feeStructureTable}
+        </div>
+        
+        ${paymentSchedule}
+        
+        ${scholarshipInfo}
+        
+        <div class="info-section">
+            <h4><i class="fas fa-globe"></i> International Students</h4>
+            <ul>
+                <li>Complete visa assistance and guidance provided</li>
+                <li>Airport pickup service available</li>
+                <li>Accommodation assistance (hostel/apartment rental support)</li>
+                <li>International student orientation program</li>
+                <li>Additional: Valid passport (min 18 months), Student visa, Health insurance</li>
+            </ul>
+        </div>
+        
+        <div class="chat-prompt">
+            <i class="fas fa-robot"></i> Have specific questions about admissions or need personalized guidance? Chat with our AI Assistant!
+            <br><button onclick="openChatbot(); closeInfoPanel();"><i class="fas fa-comment-dots"></i> Ask AI Assistant</button>
+        </div>
+    `;
+
+    function showProgramDetails(programName) {
+        let specializations = "";
+        if (programName.includes("Artificial Intelligence")) {
+            specializations = "AI, Machine Learning, Deep Learning, Natural Language Processing, Computer Vision";
+        } else if (programName.includes("Cybersecurity")) {
+            specializations = "Ethical Hacking, Penetration Testing, Network Security, Digital Forensics, Cryptography";
+        } else if (programName.includes("Software Engineering")) {
+            specializations = "Software Development, DevOps, Cloud Computing, Mobile App Development, System Architecture";
+        }
+        
+        const programContent = `
+            <div class="info-section">
+                <h4><i class="fas fa-book-open"></i> ${programName}</h4>
+                <div class="highlight">
+                    <strong>📅 Duration:</strong> 3 Years (6 Semesters)<br>
+                    <strong>🎓 Degree:</strong> Bachelor's (Hons) from Coventry University, UK<br>
+                    <strong>🏛️ Intake:</strong> March 2026<br>
+                    <strong>📖 Credits:</strong> 360 UK Credits
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h4><i class="fas fa-microchip"></i> Specializations</h4>
+                <p>${specializations}</p>
+            </div>
+            
+            <div class="info-section">
+                <h4><i class="fas fa-chart-line"></i> Career Opportunities</h4>
+                <ul>
+                    <li>Software Developer/Engineer (Starting: NPR 50,000 - 85,000/month)</li>
+                    <li>AI/ML Engineer</li>
+                    <li>Cybersecurity Analyst / Ethical Hacker</li>
+                    <li>Systems Architect</li>
+                    <li>IT Consultant</li>
+                    <li>Further studies: MSc in UK/US/Australia</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <h4><i class="fas fa-dollar-sign"></i> Fee Structure</h4>
+                ${feeStructureTable}
+            </div>
+            
+            <div class="chat-prompt">
+                <i class="fas fa-robot"></i> Want detailed information about ${programName} curriculum, faculty, or career paths?
+                <br><button onclick="openChatbot(); closeInfoPanel();"><i class="fas fa-comment-dots"></i> Ask AI about ${programName}</button>
+            </div>
+        `;
+        
+        document.getElementById('panelTitle').innerHTML = `<i class="fas fa-graduation-cap"></i> ${programName.split(' in ')[1] || programName}`;
+        document.getElementById('panelContent').innerHTML = programContent;
+        document.getElementById('infoPanel').classList.add('active');
+        document.getElementById('infoPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const generalInfoContent = `
+        <div class="info-section">
+            <h4><i class="fas fa-building"></i> About Softwarica College</h4>
+            <p>Softwarica College of IT & E-Commerce is one of Nepal's premier institutions for IT and Computing education. We are proud to be affiliated with <strong>Coventry University, UK</strong>, offering internationally recognized British degrees in Nepal. Our graduates receive a UK degree while studying locally at an affordable cost.</p>
+        </div>
+        
+        <div class="info-section">
+            <h4><i class="fas fa-star"></i> Why Choose Softwarica?</h4>
+            <ul>
+                <li><strong>🎓 UK Degree:</strong> Earn a Coventry University (UK) degree without leaving Nepal</li>
+                <li><strong>⏱️ 3-Year Program:</strong> Complete your undergraduate degree in just 3 years</li>
+                <li><strong>💼 Industry Focus:</strong> Curriculum designed with input from top tech companies</li>
+                <li><strong>🔬 Modern Labs:</strong> State-of-the-art computer labs, cybersecurity lab, AI research center</li>
+                <li><strong>👨‍🏫 Expert Faculty:</strong> Experienced professors from Nepal and international visiting faculty from UK</li>
+                <li><strong>📈 Placement Support:</strong> Strong industry connections with 50+ partner companies</li>
+            </ul>
+        </div>
+        
+        <div class="info-section">
+            <h4><i class="fas fa-heart"></i> Campus Life & Facilities</h4>
+            <ul>
+                <li><strong>Library:</strong> Modern library with 5,000+ books and e-resources</li>
+                <li><strong>Sports:</strong> Basketball court, futsal ground, gym facility</li>
+                <li><strong>Student Clubs:</strong> Coding Club, Cybersecurity Club, AI/ML Club, Robotics Club</li>
+                <li><strong>Events:</strong> Annual tech fest "Softwarica Tech Summit," Hackathons, Guest lectures</li>
+                <li><strong>Cafeteria:</strong> Multi-cuisine cafeteria with healthy food options</li>
+            </ul>
+        </div>
+        
+        <div class="info-section">
+            <h4><i class="fas fa-briefcase"></i> Career Opportunities & Placements</h4>
+            <ul>
+                <li><strong>Placement Partners:</strong> 50+ companies including Microsoft, Google, Leapfrog, Deerhold, Cotiviti, Fusemachines</li>
+                <li><strong>Average Starting Salary:</strong> NPR 45,000 - 70,000 per month</li>
+                <li><strong>Internship:</strong> Mandatory 3-month internship guaranteed</li>
+                <li><strong>Career Services:</strong> Resume workshops, mock interviews, career counseling</li>
+            </ul>
+        </div>
+        
+        <div class="chat-prompt">
+            <i class="fas fa-robot"></i> Want to know more about campus life or career opportunities?
+            <br><button onclick="openChatbot(); closeInfoPanel();"><i class="fas fa-comment-dots"></i> Chat with AI Assistant</button>
+        </div>
+    `;
+
+    function showAdmissionDetails() {
+        document.getElementById('panelTitle').innerHTML = '<i class="fas fa-university"></i> Admissions & Fee Details - March 2026 Intake';
+        document.getElementById('panelContent').innerHTML = admissionContent;
+        document.getElementById('infoPanel').classList.add('active');
+        document.getElementById('infoPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showGeneralInfo() {
+        document.getElementById('panelTitle').innerHTML = '<i class="fas fa-info-circle"></i> About Softwarica College';
+        document.getElementById('panelContent').innerHTML = generalInfoContent;
+        document.getElementById('infoPanel').classList.add('active');
+        document.getElementById('infoPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeInfoPanel() {
+        document.getElementById('infoPanel').classList.remove('active');
+    }
+
+    function openChatbot() {
+        if (typeof window.chatbase === 'function') {
+            window.chatbase("open");
+        } else {
+            alert("AI Assistant is loading. Please wait a moment and try again.");
+        }
+    }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToPrograms() {
+        document.getElementById('programs').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Load Chatbase embed
+    function loadChatbase() {
+        const script = document.createElement('script');
+        script.src = "https://www.chatbase.co/embed.min.js";
+        script.setAttribute("chatbotId", "-Ned26TU_ncwGoHTWlYaJ");
+        script.setAttribute("domain", "www.chatbase.co");
+        script.defer = true;
+        document.body.appendChild(script);
+        
+        script.onload = () => {
+            console.log("Chatbase loaded");
+            document.getElementById('chatStatusBadge').innerHTML = '<i class="fas fa-check-circle"></i> ✅ AI Assistant Ready - Ask me about March 2026 intake!';
+        };
+    }
+    
+    loadChatbase();
+</script>
+</body>
+</html>
